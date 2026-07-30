@@ -5,8 +5,11 @@ import pandas as pd
 
 app = FastAPI() # Crea la aplicación
 
-modelo = joblib.load('../models/modelo_precio_vivienda.pkl') # Cargamos el modelo entrenado completo para poder usarlo en producción
-columnas_modelo = joblib.load('../models/columnas_modelo.pkl') # Cargamos la lista de columnas usadas en el modelo para poder usarlas en producción
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+modelo = joblib.load(os.path.join(BASE_DIR, '..', 'models', 'modelo_precio_vivienda.pkl'))    # Cargamos el modelo entrenado completo para poder usarlo en producción
+columnas_modelo = joblib.load(os.path.join(BASE_DIR, '..', 'models', 'columnas_modelo.pkl'))  # Cargamos la lista de columnas usadas en el modelo para poder usarlas en producción
 
 
 # Definir que datos va a recibir la API para hacer la predicción, usando Pydantic para validar los datos de entrada
@@ -54,7 +57,7 @@ def predecir_precio(propiedad: PropiedadInput): # Recibe los datos de la viviend
     
     return {"precio_predicho": precio_predicho} # Devuelve la predicción en formato JSON, que es el formato que espera el frontend
 
-'''
+r'''
    Arranque de FastAPI (Terminal)
    venv\Scripts\Activate.ps1
    cd src
